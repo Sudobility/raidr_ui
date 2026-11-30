@@ -1,6 +1,6 @@
 {
   "name": "@sudobility/raidr_ui",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Shared presentational UI for the raidr catalog console (raidr_app + raidr_utcp_app)",
   "type": "module",
   "main": "dist/index.js",
@@ -27,7 +27,7 @@
   "peerDependencies": {
     "@sudobility/components": "^5.3.78",
     "@sudobility/design": "^1.1.72",
-    "@sudobility/raidr_lib": "^0.1.40",
+    "@sudobility/raidr_lib": "^0.1.41",
     "@sudobility/raidr_types": "^0.1.29",
     "@xyflow/react": ">=12.0.0",
     "react": ">=18.0.0",
@@ -40,7 +40,7 @@
   "devDependencies": {
     "@sudobility/components": "^5.3.78",
     "@sudobility/design": "^1.1.72",
-    "@sudobility/raidr_lib": "^0.1.40",
+    "@sudobility/raidr_lib": "^0.1.41",
     "@sudobility/raidr_types": "^0.1.29",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
