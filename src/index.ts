@@ -6,7 +6,7 @@
  * never build a URL, import a router, or own a Navigator context. Anything that
  * opens a destination or starts a flow is injected by the host app as a
  * callback (`onOpen*`, `onSignIn`) or a value (`extensionUrl`). Consumed by
- * both `raidr_app` (react-router) and `raidr_mcp_app` (Navigator).
+ * both `raidr_app` (react-router) and `raidr_utcp_app` (Navigator).
  */
 
 // API surface — browse / schema / playground / flow

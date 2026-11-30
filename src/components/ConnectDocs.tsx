@@ -1,14 +1,16 @@
 /**
- * @fileoverview MCP client setup for the hosted endpoint.
+ * @fileoverview UTCP manual setup for a catalog host.
  *
- * Two credentials: the user's raidr API key (Authorization: Bearer raidr_…),
- * which gets them into raidr's MCP server, and their token for the upstream
- * site (X-Raidr-Token), which raidr forwards and never stores. Both inputs only
- * fill the snippets below; nothing typed here leaves the page.
+ * raidr serves a UTCP manual per host; a UTCP client reads it and calls the
+ * upstream API directly. Two credentials: the user's raidr API key
+ * (Authorization: Bearer raidr_…), used once to FETCH the gated manual, and
+ * their token for the upstream site, which the UTCP client sends straight to
+ * the site as the variable the manual references — it never reaches raidr. Both
+ * inputs only fill the snippets below; nothing typed here leaves the page.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Input, Tabs, TabsContent, TabsList, TabsTrigger, Text } from '@sudobility/components';
+import { Input, Text } from '@sudobility/components';
 import type { ConnectConfigs } from '@sudobility/raidr_lib';
 import { CopyBlock } from './CopyBlock';
 
@@ -41,10 +43,14 @@ export function ConnectDocs({
       <Text color="muted">
         {t(
           'connect.intro',
-          'Add the hosted endpoint to your MCP client with two headers: your raidr API key, and your own token for the site. raidr forwards the site token to the upstream API on every call and never stores either.'
+          'Point your UTCP client at this host’s manual. The client reads it once and calls the upstream API directly — raidr is not in the call path. You need two things: your raidr API key (to fetch the manual) and, if the API needs auth, your own token for the site (which your client sends straight to the site, never to raidr).'
         )}
       </Text>
-      <CopyBlock code={connect.url} language="text" title={t('connect.endpoint', 'MCP endpoint')} />
+      <CopyBlock
+        code={connect.manualUrl}
+        language="text"
+        title={t('connect.manual', 'UTCP manual URL')}
+      />
       <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="raidr-api-key">
@@ -94,27 +100,26 @@ export function ConnectDocs({
           </Text>
         )}
       </div>
-      <Tabs defaultValue="claude-code">
-        <TabsList>
-          <TabsTrigger value="claude-code">Claude Code</TabsTrigger>
-          <TabsTrigger value="claude-desktop">Claude Desktop</TabsTrigger>
-          <TabsTrigger value="cursor">Cursor</TabsTrigger>
-        </TabsList>
-        <TabsContent value="claude-code">
-          <CopyBlock code={connect.claudeCode.cli} title={t('connect.cli', 'One command')} />
-          <CopyBlock code={connect.claudeCode.json} language="json" title=".mcp.json" />
-        </TabsContent>
-        <TabsContent value="claude-desktop">
-          <CopyBlock
-            code={connect.claudeDesktop.json}
-            language="json"
-            title="claude_desktop_config.json"
-          />
-        </TabsContent>
-        <TabsContent value="cursor">
-          <CopyBlock code={connect.cursor.json} language="json" title=".cursor/mcp.json" />
-        </TabsContent>
-      </Tabs>
+      <div className="space-y-2">
+        <CopyBlock
+          code={connect.curl}
+          title={t('connect.fetch', 'Fetch the manual')}
+        />
+        <CopyBlock
+          code={connect.clientConfig}
+          language="json"
+          title={t('connect.clientConfig', 'UTCP client config')}
+        />
+        {connect.credentialVar ? (
+          <Text size="sm" color="muted">
+            {t('connect.credentialVar', {
+              defaultValue:
+                'Set the {{var}} variable in your UTCP client to your site token; the manual injects it into the upstream request. It is never sent to raidr.',
+              var: connect.credentialVar,
+            })}
+          </Text>
+        ) : null}
+      </div>
     </div>
   );
 }
