@@ -20,7 +20,7 @@ export { CredentialPanel, type CredentialPanelProps } from './components/api/Cre
 export { FlowMap, type FlowMapProps } from './components/api/FlowMap';
 export { FlowGroupNode, type FlowGroupData } from './components/api/FlowGroupNode';
 
-// MCP surface — tools table + connect instructions
+// API manifest surface — tools table + connect instructions
 export { ToolsTable } from './components/ToolsTable';
 export { ConnectDocs, type ConnectDocsProps } from './components/ConnectDocs';
 

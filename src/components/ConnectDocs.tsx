@@ -15,13 +15,13 @@ import type { ConnectConfigs } from '@sudobility/raidr_lib';
 import { CopyBlock } from './CopyBlock';
 
 export interface ConnectDocsProps {
-  /** Snippets from raidr_lib's useMcp, already built with the current inputs. */
+  /** Snippets from raidr_lib's useManifest, already built with the current inputs. */
   connect: ConnectConfigs;
   /** False when the upstream API needs no site token (manifest auth style "none"). */
   needsSiteToken: boolean;
-  /** Lift the raidr API key to the page, which feeds it back to useMcp. */
+  /** Lift the raidr API key to the page, which feeds it back to useManifest. */
   onApiKeyChange: (apiKey: string) => void;
-  /** Lift the site token to the page, which feeds it back to useMcp. */
+  /** Lift the site token to the page, which feeds it back to useManifest. */
   onSiteTokenChange: (token: string) => void;
   /** Navigate to the host app's API-keys page. Injected by the host app. */
   onOpenApiKeys: () => void;

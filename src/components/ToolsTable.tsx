@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Badge, Text } from '@sudobility/components';
-import type { McpTool } from '@sudobility/raidr_types';
+import type { ApiManifestTool } from '@sudobility/raidr_types';
 import { formatToolRequest, isMutatingTool, toolInputFields } from '@sudobility/raidr_lib';
 
 /**
@@ -8,20 +8,20 @@ import { formatToolRequest, isMutatingTool, toolInputFields } from '@sudobility/
  * inputs with their location, description. Formatting comes from raidr_lib;
  * the wrapper scrolls horizontally on narrow screens.
  */
-export function ToolsTable({ tools }: { tools: McpTool[] }) {
+export function ToolsTable({ tools }: { tools: ApiManifestTool[] }) {
   const { t } = useTranslation();
   if (tools.length === 0) {
-    return <Text color="muted">{t('mcp.noTools', 'This manifest has no tools.')}</Text>;
+    return <Text color="muted">{t('manifest.noTools', 'This manifest has no tools.')}</Text>;
   }
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
           <tr className="text-left border-b border-border">
-            <th className="py-2 pr-4 font-medium">{t('mcp.tool', 'Tool')}</th>
-            <th className="py-2 pr-4 font-medium">{t('mcp.request', 'Request')}</th>
-            <th className="py-2 pr-4 font-medium">{t('mcp.inputs', 'Inputs')}</th>
-            <th className="py-2 font-medium">{t('mcp.description', 'Description')}</th>
+            <th className="py-2 pr-4 font-medium">{t('manifest.tool', 'Tool')}</th>
+            <th className="py-2 pr-4 font-medium">{t('manifest.request', 'Request')}</th>
+            <th className="py-2 pr-4 font-medium">{t('manifest.inputs', 'Inputs')}</th>
+            <th className="py-2 font-medium">{t('manifest.description', 'Description')}</th>
           </tr>
         </thead>
         <tbody>
@@ -33,7 +33,7 @@ export function ToolsTable({ tools }: { tools: McpTool[] }) {
                   <code className="font-mono">{tool.name}</code>
                   {isMutatingTool(tool) ? (
                     <Badge variant="warning" size="sm" className="ml-2">
-                      {t('mcp.mutates', 'mutates')}
+                      {t('manifest.mutates', 'mutates')}
                     </Badge>
                   ) : null}
                 </td>
