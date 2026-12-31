@@ -1,6 +1,6 @@
 {
   "name": "@sudobility/raidr_ui",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "description": "The raidr catalog console's UI components for web and React Native, built on @sudobility/ui",
   "type": "module",
   "main": "dist/index.js",
@@ -43,7 +43,7 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "@sudobility/types": "^1.11.3",
-    "@sudobility/ui": ">=0.0.12",
+    "@sudobility/ui": ">=0.0.13",
     "@sudobility/raidr_lib": "^0.1.49",
     "@sudobility/raidr_types": "^0.1.36",
     "react-markdown": ">=9.0.0",
@@ -57,7 +57,7 @@
     "@sudobility/raidr_lib": "^0.1.49",
     "@sudobility/raidr_types": "^0.1.36",
     "@sudobility/types": "^1.11.3",
-    "@sudobility/ui": ">=0.0.12",
+    "@sudobility/ui": ">=0.0.13",
     "@testing-library/dom": "~10.4.2",
     "@testing-library/jest-dom": "~7.0.1",
     "@testing-library/react": "~16.3.3",
