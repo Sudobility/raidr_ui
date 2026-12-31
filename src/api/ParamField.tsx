@@ -4,13 +4,14 @@
  * the values are only those seen in use), Switch, list, or JSON TextArea.
  */
 import { useState, type ReactElement } from 'react';
-import { useTranslation } from 'react-i18next';
 import type { ApiParam } from '@sudobility/raidr_types';
 import { paramControl, paramPlaceholder } from '@sudobility/raidr_lib';
 import {
   Badge,
+  Box,
   Input,
   Label,
+  Pressable,
   Select,
   SelectContent,
   SelectItem,
@@ -19,13 +20,14 @@ import {
   Switch,
   Text,
   TextArea,
-} from '@sudobility/components';
+} from '@sudobility/ui/components';
+import { useTexts } from '../host';
 
-/** Radix Select items cannot have an empty value. */
+/** Select items cannot have an empty value. */
 const UNSET = '__unset__';
 const OTHER = '__other__';
 
-interface ParamFieldProps {
+export interface ParamFieldProps {
   param: ApiParam;
   value: string;
   onChange: (raw: string) => void;
@@ -33,37 +35,47 @@ interface ParamFieldProps {
 }
 
 export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
-  const { t } = useTranslation();
+  const texts = useTexts().param;
   const control = paramControl(param);
   const id = `param-${param.in}-${param.name}`;
   const placeholder = paramPlaceholder(param);
   const [otherMode, setOtherMode] = useState(
-    control.kind === 'select' && value !== '' && !control.options.includes(value)
+    control.kind === 'select' &&
+      value !== '' &&
+      !control.options.includes(value)
   );
+  const invalid = !!error;
 
   let input: ReactElement;
   switch (control.kind) {
     case 'select':
       input =
         otherMode && control.allowOther ? (
-          <div className="flex gap-2">
-            <Input
-              id={id}
-              value={value}
-              placeholder={placeholder}
-              onChange={e => onChange(e.target.value)}
-            />
-            <button
-              type="button"
-              className="text-xs text-primary underline whitespace-nowrap"
+          <Box className='flex flex-row items-center gap-2'>
+            <Box className='min-w-0 flex-1'>
+              <Input
+                id={id}
+                value={value}
+                placeholder={placeholder}
+                onChange={e => onChange(e.target.value)}
+              />
+            </Box>
+            <Pressable
               onClick={() => {
                 setOtherMode(false);
                 onChange('');
               }}
             >
-              {t('param.backToList', 'Pick from list')}
-            </button>
-          </div>
+              <Text
+                as='span'
+                size='xs'
+                color='primary'
+                className='whitespace-nowrap leading-4 underline'
+              >
+                {texts.backToList}
+              </Text>
+            </Pressable>
+          </Box>
         ) : (
           <Select
             value={value === '' ? UNSET : value}
@@ -74,12 +86,12 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
               } else onChange(next === UNSET ? '' : next);
             }}
           >
-            <SelectTrigger id={id} aria-invalid={!!error}>
-              <SelectValue placeholder={t('param.choose', 'Choose…')} />
+            <SelectTrigger id={id} aria-invalid={invalid}>
+              <SelectValue placeholder={texts.choose} />
             </SelectTrigger>
             <SelectContent>
               {!param.required ? (
-                <SelectItem value={UNSET}>{t('param.notSent', '(not sent)')}</SelectItem>
+                <SelectItem value={UNSET}>{texts.notSent}</SelectItem>
               ) : null}
               {control.options.map(option => (
                 <SelectItem key={option} value={option}>
@@ -87,7 +99,7 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
                 </SelectItem>
               ))}
               {control.allowOther ? (
-                <SelectItem value={OTHER}>{t('param.other', 'Other…')}</SelectItem>
+                <SelectItem value={OTHER}>{texts.other}</SelectItem>
               ) : null}
             </SelectContent>
           </Select>
@@ -95,16 +107,16 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
       break;
     case 'switch':
       input = param.required ? (
-        <div className="flex items-center gap-2 h-10">
+        <Box className='flex h-10 flex-row items-center gap-2'>
           <Switch
             id={id}
             checked={value === 'true'}
             onCheckedChange={on => onChange(on ? 'true' : 'false')}
           />
-          <Text size="sm" color="muted">
+          <Text size='sm' color='muted'>
             {value === 'true' ? 'true' : 'false'}
           </Text>
-        </div>
+        </Box>
       ) : (
         <Select
           value={value === '' ? UNSET : value}
@@ -114,9 +126,9 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={UNSET}>{t('param.notSent', '(not sent)')}</SelectItem>
-            <SelectItem value="true">true</SelectItem>
-            <SelectItem value="false">false</SelectItem>
+            <SelectItem value={UNSET}>{texts.notSent}</SelectItem>
+            <SelectItem value='true'>true</SelectItem>
+            <SelectItem value='false'>false</SelectItem>
           </SelectContent>
         </Select>
       );
@@ -125,13 +137,13 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
       input = (
         <Input
           id={id}
-          type="number"
+          type='number'
           inputMode={control.integer ? 'numeric' : 'decimal'}
-          step={control.integer ? 1 : 'any'}
           value={value}
           placeholder={placeholder}
-          aria-invalid={!!error}
           onChange={e => onChange(e.target.value)}
+          aria-invalid={invalid}
+          step={control.integer ? 1 : 'any'}
           {...(param.minimum !== undefined ? { min: param.minimum } : {})}
           {...(param.maximum !== undefined ? { max: param.maximum } : {})}
         />
@@ -142,9 +154,8 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
         <TextArea
           value={value}
           onChange={onChange}
-          rows={4}
           placeholder={placeholder}
-          className="font-mono text-sm"
+          className='font-mono text-sm'
         />
       );
       break;
@@ -154,8 +165,8 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
           id={id}
           value={value}
           placeholder={placeholder}
-          aria-invalid={!!error}
           onChange={e => onChange(e.target.value)}
+          aria-invalid={invalid}
         />
       );
       break;
@@ -166,48 +177,58 @@ export function ParamField({ param, value, onChange, error }: ParamFieldProps) {
           type={control.inputType}
           value={value}
           placeholder={placeholder}
-          aria-invalid={!!error}
           onChange={e => onChange(e.target.value)}
-          {...(param.maxLength !== undefined ? { maxLength: param.maxLength } : {})}
+          aria-invalid={invalid}
+          {...(param.maxLength !== undefined
+            ? { maxLength: param.maxLength }
+            : {})}
         />
       );
   }
 
   return (
-    <div className="grid gap-1.5 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-4 py-3 border-b border-border last:border-0 [&>*]:min-w-0">
-      <div>
-        <Label htmlFor={id} className="font-mono text-sm break-all">
+    <Box className='grid gap-1.5 border-b border-border py-3 last:border-0 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-4 [&>*]:min-w-0'>
+      <Box>
+        <Label htmlFor={id} className='break-all font-mono text-sm'>
           {param.wireName ?? param.name}
-          {param.required ? <span className="text-destructive"> *</span> : null}
+          {param.required ? (
+            <Text as='span' size='sm' color='danger' className='font-mono'>
+              {' *'}
+            </Text>
+          ) : null}
         </Label>
-        <div className="flex flex-wrap gap-1 mt-1">
-          <Badge size="sm" variant="default">
+        <Box className='mt-1 flex flex-row flex-wrap gap-1'>
+          <Badge size='sm' variant='default'>
             {param.in}
           </Badge>
-          <Badge size="sm" variant="default" outline>
-            {param.type === 'array' ? `${param.itemType ?? 'string'}[]` : param.type}
-            {param.format ? ` · ${param.format}` : ''}
+          <Badge size='sm' variant='default' outline>
+            {`${param.type === 'array' ? `${param.itemType ?? 'string'}[]` : param.type}${param.format ? ` · ${param.format}` : ''}`}
           </Badge>
-        </div>
-      </div>
-      <div>
+        </Box>
+      </Box>
+      <Box>
         {input}
         {param.description ? (
-          <Text size="xs" color="muted" className="mt-1">
+          <Text size='xs' color='muted' className='mt-1'>
             {param.description}
           </Text>
         ) : null}
         {control.kind === 'list' ? (
-          <Text size="xs" color="muted" className="mt-1">
-            {t('param.listHint', 'Separate values with commas.')}
+          <Text size='xs' color='muted' className='mt-1'>
+            {texts.listHint}
           </Text>
         ) : null}
         {error ? (
-          <p className="mt-1 text-xs text-destructive" role="alert">
+          <Text
+            size='xs'
+            color='danger'
+            role='alert'
+            className='mt-1 leading-4'
+          >
             {error}
-          </p>
+          </Text>
         ) : null}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

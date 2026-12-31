@@ -1,61 +1,84 @@
 {
   "name": "@sudobility/raidr_ui",
-  "version": "0.0.17",
-  "description": "Shared presentational UI for the raidr catalog console (raidr_app + raidr_utcp_app)",
+  "version": "0.0.20",
+  "description": "The raidr catalog console's UI components for web and React Native, built on @sudobility/ui",
   "type": "module",
   "main": "dist/index.js",
-  "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "react-native": "./src/index.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist/**/*"
+    "dist",
+    "src",
+    "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/fix-esm-imports.mjs",
-    "build:watch": "tsc -p tsconfig.build.json --watch",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build",
     "typecheck": "tsc --noEmit",
-    "dev": "npm run build:watch"
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"tests/**/*.{ts,tsx}\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "verify": "bun run format:check && bun run typecheck && bun run lint && bun run test:unit && bun run build",
+    "prepublishOnly": "bun run clean && bun run verify"
   },
+  "keywords": [
+    "react",
+    "react-native",
+    "ui"
+  ],
+  "author": "Sudobility",
+  "license": "BUSL-1.1",
   "peerDependencies": {
-    "@sudobility/components": "^5.3.85",
-    "@sudobility/design": "^1.1.73",
+    "react": "^18.0.0 || ^19.0.0",
+    "@sudobility/types": "^1.11.3",
+    "@sudobility/ui": ">=0.0.12",
     "@sudobility/raidr_lib": "^0.1.49",
     "@sudobility/raidr_types": "^0.1.36",
-    "@xyflow/react": ">=12.0.0",
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "react-i18next": ">=15.0.0",
     "react-markdown": ">=9.0.0",
-    "remark-gfm": ">=4.0.0",
-    "@sudobility/types": "^1.11.3"
+    "remark-gfm": ">=4.0.0"
   },
   "devDependencies": {
-    "@sudobility/components": "^5.3.85",
-    "@sudobility/design": "^1.1.73",
+    "@eslint/js": "~10.0.1",
+    "@sudobility/components": "^5.3.90",
+    "@sudobility/design": "^1.1.74",
+    "@sudobility/raidr_client": "^0.1.37",
     "@sudobility/raidr_lib": "^0.1.49",
     "@sudobility/raidr_types": "^0.1.36",
+    "@sudobility/types": "^1.11.3",
+    "@sudobility/ui": ">=0.0.12",
+    "@testing-library/dom": "~10.4.2",
+    "@testing-library/jest-dom": "~7.0.1",
+    "@testing-library/react": "~16.3.3",
+    "@testing-library/user-event": "~14.6.8",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
-    "@xyflow/react": "~12.12.0",
-    "class-variance-authority": "~0.7.1",
-    "i18next": "~26.3.1",
+    "@typescript-eslint/eslint-plugin": "~8.72.0",
+    "@typescript-eslint/parser": "~8.72.0",
+    "eslint": "~10.13.0",
+    "eslint-plugin-react-hooks": "~7.1.1",
+    "globals": "~17.13.0",
+    "jsdom": "~30.1.3",
+    "prettier": "~3.9.10",
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
-    "react-i18next": "~17.0.8",
     "react-markdown": "~10.1.0",
     "remark-gfm": "~4.0.1",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.72.0",
+    "vitest": "~4.1.12"
   },
-  "author": "Sudobility team",
-  "license": "BUSL-1.1",
   "publishConfig": {
     "access": "public"
   },
